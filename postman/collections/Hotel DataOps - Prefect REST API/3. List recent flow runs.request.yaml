@@ -1,0 +1,38 @@
+$kind: http-request
+description: "Flow runs: name, state, start time, total_run_time."
+url: "{{base_url}}/flow_runs/filter"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "deployments": {
+        "id": {
+          "any_": [
+            "{{deployment_id}}"
+          ]
+        }
+      },
+      "flow_runs": {
+        "state": {
+          "type": {
+            "not_any_": [
+              "SCHEDULED",
+              "PENDING"
+            ]
+          }
+        }
+      },
+      "sort": "START_TIME_DESC",
+      "limit": 10
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 200", function () { pm.response.to.have.status(200); });
+      pm.test("Response time < 3000 ms", function () { pm.expect(pm.response.responseTime).to.be.below(3000); });
+      pm.test("Returns a list of runs", function () { var j = pm.response.json(); pm.expect(j).to.be.an("array"); if (j.length) { pm.environment.set("flow_run_id", j[0].id); } });
+    language: text/javascript
+order: 3000

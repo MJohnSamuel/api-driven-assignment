@@ -1,0 +1,8 @@
+$kind: collection
+description: "Assignment 1, Sub-Objective 2: retrieve application details (deployment, flow, flow runs, task runs, logs, work pools, artifacts) from the Prefect REST API. Run requests 1-3 first: they store ids into the environment."
+auth:
+  - id: 59b0df46-67d9-4108-9853-50026efa4a0e
+    type: bearer
+    name: bearer auth
+    credentials:
+      token: "{{api_key}}"

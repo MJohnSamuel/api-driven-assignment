@@ -1,0 +1,13 @@
+# Use this workspace to collaborate
+workspace:
+  id: 73fa723c-e227-4755-8507-1e579ac97797
+
+cloudResources:
+  collections:
+    ../postman/collections/Hotel DataOps - Prefect REST API: 7bbb7654-cb21-43aa-835f-9c8b7a30d12d
+
+# All resources in the `postman/` folder are automatically registered in Local View.
+# Point to additional files outside the `postman/` folder to register them individually. Example:
+#localResources:
+#  collections:
+#    - ../tests/E2E Test Collection/

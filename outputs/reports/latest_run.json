@@ -1,0 +1,10 @@
+{
+  "run_name": "devout-capuchin",
+  "finished_utc": "2026-12-05T10:51:08+00:00",
+  "duration_sec": 5.7,
+  "raw_rows": 119390,
+  "clean_rows": 119208,
+  "duplicates": 31994,
+  "plots_generated": 13,
+  "top_feature": "deposit_type_No Deposit"
+}

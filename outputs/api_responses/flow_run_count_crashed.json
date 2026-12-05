@@ -1,0 +1,26 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "https://api.prefect.cloud/api/accounts/cca35bce-ad73-4628-b603-97516e7f31de/workspaces/dacd8d24-ff88-4ec9-a7c8-b23f751c07da/flow_runs/count",
+    "body": {
+      "deployments": {
+        "id": {
+          "any_": [
+            "40510b86-0616-43e1-b97d-d2cf6c72be06"
+          ]
+        }
+      },
+      "flow_runs": {
+        "state": {
+          "type": {
+            "any_": [
+              "CRASHED"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "status_code": 200,
+  "response": 0
+}

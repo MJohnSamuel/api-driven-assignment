@@ -1,0 +1,398 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "https://api.prefect.cloud/api/accounts/cca35bce-ad73-4628-b603-97516e7f31de/workspaces/dacd8d24-ff88-4ec9-a7c8-b23f751c07da/flow_runs/filter",
+    "body": {
+      "deployments": {
+        "id": {
+          "any_": [
+            "40510b86-0616-43e1-b97d-d2cf6c72be06"
+          ]
+        }
+      },
+      "flow_runs": {
+        "state": {
+          "type": {
+            "not_any_": [
+              "SCHEDULED",
+              "PENDING"
+            ]
+          }
+        }
+      },
+      "sort": "START_TIME_DESC",
+      "limit": 10
+    }
+  },
+  "status_code": 200,
+  "response": [
+    {
+      "id": "06b13d95-e9cc-7839-8000-ab9800a66999",
+      "created": "2026-12-05T09:29:02.688907Z",
+      "updated": "2026-12-05T09:37:20.199353Z",
+      "name": "fanatic-spaniel",
+      "flow_id": "905daf20-74c2-42b1-a1e8-d2e857050ca1",
+      "flow_name": "hotel-booking-dataops-flow",
+      "flow_version": "b2558cd98987ca3cb6352ace73043a6b",
+      "state_id": "06b13db4-53be-7400-8000-44a3b10ae23e",
+      "deployment_id": "40510b86-0616-43e1-b97d-d2cf6c72be06",
+      "deployment_version_id": "06b13d95-e6df-7f94-8000-dbd82f49e83a",
+      "deployment_version_info": {
+        "type": "prefect:simple",
+        "version": "1.0"
+      },
+      "deployment_version": "1.0",
+      "work_queue_id": null,
+      "work_queue_name": null,
+      "parameters": {},
+      "idempotency_key": "scheduled 40510b86-0616-43e1-b97d-d2cf6c72be06 393e3d1b-caac-40a6-9add-c6ebdb2558a0 2026-12-05 09:37:01.024384+00:00",
+      "context": {},
+      "empirical_policy": {
+        "max_retries": 0,
+        "retry_delay_seconds": 0.0,
+        "retries": 0,
+        "retry_delay": 0,
+        "pause_keys": [],
+        "resuming": false,
+        "retry_type": null
+      },
+      "tags": [
+        "auto-scheduled",
+        "dataops",
+        "hotel-bookings",
+        "assignment-1"
+      ],
+      "labels": {
+        "prefect.flow.id": "905daf20-74c2-42b1-a1e8-d2e857050ca1",
+        "prefect.deployment.id": "40510b86-0616-43e1-b97d-d2cf6c72be06"
+      },
+      "parent_task_run_id": null,
+      "state_type": "COMPLETED",
+      "state_name": "Completed",
+      "run_count": 1,
+      "expected_start_time": "2026-12-05T09:37:01.024384Z",
+      "next_scheduled_start_time": null,
+      "start_time": "2026-12-05T09:37:02.109205Z",
+      "end_time": "2026-12-05T09:37:09.233967Z",
+      "total_run_time": 7.124762,
+      "estimated_run_time": 7.124762,
+      "estimated_start_time_delta": 1.084821,
+      "auto_scheduled": true,
+      "infrastructure_document_id": null,
+      "infrastructure_pid": null,
+      "created_by": {
+        "id": "393e3d1b-caac-40a6-9add-c6ebdb2558a0",
+        "type": "SCHEDULE",
+        "display_value": "_InternalIntervalSchedule"
+      },
+      "work_pool_id": null,
+      "work_pool_name": null,
+      "state": {
+        "id": "06b13db4-53be-7400-8000-44a3b10ae23e",
+        "type": "COMPLETED",
+        "name": "Completed",
+        "timestamp": "2026-12-05T09:37:09.233967Z",
+        "message": "",
+        "data": null,
+        "state_details": {
+          "flow_run_id": "06b13d95-e9cc-7839-8000-ab9800a66999",
+          "task_run_id": null,
+          "child_flow_run_id": null,
+          "scheduled_time": null,
+          "cache_key": null,
+          "cache_expiration": null,
+          "deferred": null,
+          "untrackable_result": true,
+          "pause_timeout": null,
+          "pause_reschedule": false,
+          "pause_key": null,
+          "run_input_keyset": null,
+          "refresh_cache": null,
+          "retriable": null,
+          "transition_id": "a34d0f80-3d38-42ec-a758-94a894f13b55",
+          "task_parameters_id": null,
+          "traceparent": null,
+          "deployment_concurrency_lease_id": null,
+          "failure_code": null
+        }
+      },
+      "job_variables": {}
+    },
+    {
+      "id": "06b13d95-e9cc-7569-8000-a503d9588f24",
+      "created": "2026-12-05T09:29:02.688896Z",
+      "updated": "2026-12-05T09:35:20.640929Z",
+      "name": "transparent-marmoset",
+      "flow_id": "905daf20-74c2-42b1-a1e8-d2e857050ca1",
+      "flow_name": "hotel-booking-dataops-flow",
+      "flow_version": "b2558cd98987ca3cb6352ace73043a6b",
+      "state_id": "06b13dac-ca46-780a-8000-ffca4eb0afb4",
+      "deployment_id": "40510b86-0616-43e1-b97d-d2cf6c72be06",
+      "deployment_version_id": "06b13d95-e6df-7f94-8000-dbd82f49e83a",
+      "deployment_version_info": {
+        "type": "prefect:simple",
+        "version": "1.0"
+      },
+      "deployment_version": "1.0",
+      "work_queue_id": null,
+      "work_queue_name": null,
+      "parameters": {},
+      "idempotency_key": "scheduled 40510b86-0616-43e1-b97d-d2cf6c72be06 393e3d1b-caac-40a6-9add-c6ebdb2558a0 2026-12-05 09:35:01.024384+00:00",
+      "context": {},
+      "empirical_policy": {
+        "max_retries": 0,
+        "retry_delay_seconds": 0.0,
+        "retries": 0,
+        "retry_delay": 0,
+        "pause_keys": [],
+        "resuming": false,
+        "retry_type": null
+      },
+      "tags": [
+        "auto-scheduled",
+        "dataops",
+        "hotel-bookings",
+        "assignment-1"
+      ],
+      "labels": {
+        "prefect.flow.id": "905daf20-74c2-42b1-a1e8-d2e857050ca1",
+        "prefect.deployment.id": "40510b86-0616-43e1-b97d-d2cf6c72be06"
+      },
+      "parent_task_run_id": null,
+      "state_type": "COMPLETED",
+      "state_name": "Completed",
+      "run_count": 1,
+      "expected_start_time": "2026-12-05T09:35:01.024384Z",
+      "next_scheduled_start_time": null,
+      "start_time": "2026-12-05T09:35:01.506711Z",
+      "end_time": "2026-12-05T09:35:08.642245Z",
+      "total_run_time": 7.135534,
+      "estimated_run_time": 7.135534,
+      "estimated_start_time_delta": 0.482327,
+      "auto_scheduled": true,
+      "infrastructure_document_id": null,
+      "infrastructure_pid": null,
+      "created_by": {
+        "id": "393e3d1b-caac-40a6-9add-c6ebdb2558a0",
+        "type": "SCHEDULE",
+        "display_value": "_InternalIntervalSchedule"
+      },
+      "work_pool_id": null,
+      "work_pool_name": null,
+      "state": {
+        "id": "06b13dac-ca46-780a-8000-ffca4eb0afb4",
+        "type": "COMPLETED",
+        "name": "Completed",
+        "timestamp": "2026-12-05T09:35:08.642245Z",
+        "message": "",
+        "data": null,
+        "state_details": {
+          "flow_run_id": "06b13d95-e9cc-7569-8000-a503d9588f24",
+          "task_run_id": null,
+          "child_flow_run_id": null,
+          "scheduled_time": null,
+          "cache_key": null,
+          "cache_expiration": null,
+          "deferred": null,
+          "untrackable_result": true,
+          "pause_timeout": null,
+          "pause_reschedule": false,
+          "pause_key": null,
+          "run_input_keyset": null,
+          "refresh_cache": null,
+          "retriable": null,
+          "transition_id": "7fe831b3-504b-498a-b14d-eb4b3d4cb2f7",
+          "task_parameters_id": null,
+          "traceparent": null,
+          "deployment_concurrency_lease_id": null,
+          "failure_code": null
+        }
+      },
+      "job_variables": {}
+    },
+    {
+      "id": "06b13d95-e9cc-71b3-8000-1def6d953e4d",
+      "created": "2026-12-05T09:29:02.688884Z",
+      "updated": "2026-12-05T09:33:20.151737Z",
+      "name": "elastic-coati",
+      "flow_id": "905daf20-74c2-42b1-a1e8-d2e857050ca1",
+      "flow_name": "hotel-booking-dataops-flow",
+      "flow_version": "b2558cd98987ca3cb6352ace73043a6b",
+      "state_id": "06b13da5-527d-7851-8000-87a52fdc3d32",
+      "deployment_id": "40510b86-0616-43e1-b97d-d2cf6c72be06",
+      "deployment_version_id": "06b13d95-e6df-7f94-8000-dbd82f49e83a",
+      "deployment_version_info": {
+        "type": "prefect:simple",
+        "version": "1.0"
+      },
+      "deployment_version": "1.0",
+      "work_queue_id": null,
+      "work_queue_name": null,
+      "parameters": {},
+      "idempotency_key": "scheduled 40510b86-0616-43e1-b97d-d2cf6c72be06 393e3d1b-caac-40a6-9add-c6ebdb2558a0 2026-12-05 09:33:01.024384+00:00",
+      "context": {},
+      "empirical_policy": {
+        "max_retries": 0,
+        "retry_delay_seconds": 0.0,
+        "retries": 0,
+        "retry_delay": 0,
+        "pause_keys": [],
+        "resuming": false,
+        "retry_type": null
+      },
+      "tags": [
+        "auto-scheduled",
+        "dataops",
+        "hotel-bookings",
+        "assignment-1"
+      ],
+      "labels": {
+        "prefect.flow.id": "905daf20-74c2-42b1-a1e8-d2e857050ca1",
+        "prefect.deployment.id": "40510b86-0616-43e1-b97d-d2cf6c72be06"
+      },
+      "parent_task_run_id": null,
+      "state_type": "COMPLETED",
+      "state_name": "Completed",
+      "run_count": 1,
+      "expected_start_time": "2026-12-05T09:33:01.024384Z",
+      "next_scheduled_start_time": null,
+      "start_time": "2026-12-05T09:33:02.040986Z",
+      "end_time": "2026-12-05T09:33:09.155680Z",
+      "total_run_time": 7.114694,
+      "estimated_run_time": 7.114694,
+      "estimated_start_time_delta": 1.016602,
+      "auto_scheduled": true,
+      "infrastructure_document_id": null,
+      "infrastructure_pid": null,
+      "created_by": {
+        "id": "393e3d1b-caac-40a6-9add-c6ebdb2558a0",
+        "type": "SCHEDULE",
+        "display_value": "_InternalIntervalSchedule"
+      },
+      "work_pool_id": null,
+      "work_pool_name": null,
+      "state": {
+        "id": "06b13da5-527d-7851-8000-87a52fdc3d32",
+        "type": "COMPLETED",
+        "name": "Completed",
+        "timestamp": "2026-12-05T09:33:09.155680Z",
+        "message": "",
+        "data": null,
+        "state_details": {
+          "flow_run_id": "06b13d95-e9cc-71b3-8000-1def6d953e4d",
+          "task_run_id": null,
+          "child_flow_run_id": null,
+          "scheduled_time": null,
+          "cache_key": null,
+          "cache_expiration": null,
+          "deferred": null,
+          "untrackable_result": true,
+          "pause_timeout": null,
+          "pause_reschedule": false,
+          "pause_key": null,
+          "run_input_keyset": null,
+          "refresh_cache": null,
+          "retriable": null,
+          "transition_id": "dbc8d6b2-bfcd-47fe-a8c3-9d055331ae70",
+          "task_parameters_id": null,
+          "traceparent": null,
+          "deployment_concurrency_lease_id": null,
+          "failure_code": null
+        }
+      },
+      "job_variables": {}
+    },
+    {
+      "id": "06b13d95-e9cb-7878-8000-14e860949fde",
+      "created": "2026-12-05T09:29:02.688866Z",
+      "updated": "2026-12-05T09:31:18.998893Z",
+      "name": "black-civet",
+      "flow_id": "905daf20-74c2-42b1-a1e8-d2e857050ca1",
+      "flow_name": "hotel-booking-dataops-flow",
+      "flow_version": "b2558cd98987ca3cb6352ace73043a6b",
+      "state_id": "06b13d9d-fa06-7e93-8000-976615c01d16",
+      "deployment_id": "40510b86-0616-43e1-b97d-d2cf6c72be06",
+      "deployment_version_id": "06b13d95-e6df-7f94-8000-dbd82f49e83a",
+      "deployment_version_info": {
+        "type": "prefect:simple",
+        "version": "1.0"
+      },
+      "deployment_version": "1.0",
+      "work_queue_id": null,
+      "work_queue_name": null,
+      "parameters": {},
+      "idempotency_key": "scheduled 40510b86-0616-43e1-b97d-d2cf6c72be06 393e3d1b-caac-40a6-9add-c6ebdb2558a0 2026-12-05 09:31:01.024384+00:00",
+      "context": {},
+      "empirical_policy": {
+        "max_retries": 0,
+        "retry_delay_seconds": 0.0,
+        "retries": 0,
+        "retry_delay": 0,
+        "pause_keys": [],
+        "resuming": false,
+        "retry_type": null
+      },
+      "tags": [
+        "auto-scheduled",
+        "dataops",
+        "hotel-bookings",
+        "assignment-1"
+      ],
+      "labels": {
+        "prefect.flow.id": "905daf20-74c2-42b1-a1e8-d2e857050ca1",
+        "prefect.deployment.id": "40510b86-0616-43e1-b97d-d2cf6c72be06"
+      },
+      "parent_task_run_id": null,
+      "state_type": "COMPLETED",
+      "state_name": "Completed",
+      "run_count": 1,
+      "expected_start_time": "2026-12-05T09:31:01.024384Z",
+      "next_scheduled_start_time": null,
+      "start_time": "2026-12-05T09:31:04.216018Z",
+      "end_time": "2026-12-05T09:31:11.626709Z",
+      "total_run_time": 7.410691,
+      "estimated_run_time": 7.410691,
+      "estimated_start_time_delta": 3.191634,
+      "auto_scheduled": true,
+      "infrastructure_document_id": null,
+      "infrastructure_pid": null,
+      "created_by": {
+        "id": "393e3d1b-caac-40a6-9add-c6ebdb2558a0",
+        "type": "SCHEDULE",
+        "display_value": "_InternalIntervalSchedule"
+      },
+      "work_pool_id": null,
+      "work_pool_name": null,
+      "state": {
+        "id": "06b13d9d-fa06-7e93-8000-976615c01d16",
+        "type": "COMPLETED",
+        "name": "Completed",
+        "timestamp": "2026-12-05T09:31:11.626709Z",
+        "message": "",
+        "data": null,
+        "state_details": {
+          "flow_run_id": "06b13d95-e9cb-7878-8000-14e860949fde",
+          "task_run_id": null,
+          "child_flow_run_id": null,
+          "scheduled_time": null,
+          "cache_key": null,
+          "cache_expiration": null,
+          "deferred": null,
+          "untrackable_result": true,
+          "pause_timeout": null,
+          "pause_reschedule": false,
+          "pause_key": null,
+          "run_input_keyset": null,
+          "refresh_cache": null,
+          "retriable": null,
+          "transition_id": "c3be9afd-9597-4d65-bdfd-8d3f909acacb",
+          "task_parameters_id": null,
+          "traceparent": null,
+          "deployment_concurrency_lease_id": null,
+          "failure_code": null
+        }
+      },
+      "job_variables": {}
+    }
+  ]
+}

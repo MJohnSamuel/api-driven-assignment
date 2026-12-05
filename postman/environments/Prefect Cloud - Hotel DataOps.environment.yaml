@@ -1,0 +1,16 @@
+name: Prefect Cloud - Hotel DataOps
+values:
+  - key: base_url
+    value: 'https://api.prefect.cloud/api/accounts/<ACCOUNT_ID>/workspaces/<WORKSPACE_ID>'
+  - key: api_key
+    value: <YOUR_PREFECT_API_KEY>
+  - key: flow_name
+    value: hotel-booking-dataops-flow
+  - key: deployment_name
+    value: hotel-dataops-every-2-min
+  - key: deployment_id
+    value: ''
+  - key: flow_id
+    value: ''
+  - key: flow_run_id
+    value: ''

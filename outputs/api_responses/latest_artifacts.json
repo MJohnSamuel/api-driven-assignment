@@ -1,0 +1,38 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "https://api.prefect.cloud/api/accounts/cca35bce-ad73-4628-b603-97516e7f31de/workspaces/dacd8d24-ff88-4ec9-a7c8-b23f751c07da/artifacts/latest/filter",
+    "body": {
+      "limit": 10
+    }
+  },
+  "status_code": 200,
+  "response": [
+    {
+      "id": "726ed113-0cfe-49b4-abf9-db8437e72ad5",
+      "created": "2026-12-05T09:27:45.492922Z",
+      "updated": "2026-12-05T09:37:08.816840Z",
+      "key": "hotel-feature-importance",
+      "latest_id": "d009412c-b2a0-4f76-b8dd-713736d46067",
+      "type": "table",
+      "description": "Top 15 features (Decision Tree & Random Forest)",
+      "data": "[{\"feature\": \"deposit_type_No Deposit\", \"decision_tree\": 0.0, \"random_forest\": 0.1328}, {\"feature\": \"deposit_type_Non Refund\", \"decision_tree\": 0.4091, \"random_forest\": 0.1208}, {\"feature\": \"country_freq\", \"decision_tree\": 0.0788, \"random_forest\": 0.1037}, {\"feature\": \"lead_time\", \"decision_tree\": 0.0724, \"random_forest\": 0.0912}, {\"feature\": \"total_of_special_requests\", \"decision_tree\": 0.0742, \"random_forest\": 0.0564}, {\"feature\": \"room_changed\", \"decision_tree\": 0.0417, \"random_forest\": 0.0482}, {\"feature\": \"previous_cancellations\", \"decision_tree\": 0.0249, \"random_forest\": 0.0444}, {\"feature\": \"agent\", \"decision_tree\": 0.0569, \"random_forest\": 0.037}, {\"feature\": \"market_segment_Online TA\", \"decision_tree\": 0.1065, \"random_forest\": 0.0304}, {\"feature\": \"required_car_parking_spaces\", \"decision_tree\": 0.0417, \"random_forest\": 0.0274}, {\"feature\": \"adr\", \"decision_tree\": 0.0109, \"random_forest\": 0.0269}, {\"feature\": \"customer_type_Transient\", \"decision_tree\": 0.0166, \"random_forest\": 0.0202}, {\"feature\": \"booking_changes\", \"decision_tree\": 0.0104, \"random_forest\": 0.0191}, {\"feature\": \"market_segment_Groups\", \"decision_tree\": 0.0028, \"random_forest\": 0.0183}, {\"feature\": \"arrival_date_week_number\", \"decision_tree\": 0.0068, \"random_forest\": 0.0162}]",
+      "metadata_": null,
+      "flow_run_id": "06b13d95-e9cc-7839-8000-ab9800a66999",
+      "task_run_id": "01a24590-825d-7fa2-af61-0c1c0a9d3486"
+    },
+    {
+      "id": "2229a8eb-f989-472a-b25e-96f3bd630006",
+      "created": "2026-12-05T09:27:45.130251Z",
+      "updated": "2026-12-05T09:37:08.440585Z",
+      "key": "hotel-dataops-run-summary",
+      "latest_id": "084a969b-87b3-4a16-ade6-394338a9862f",
+      "type": "markdown",
+      "description": "Summary of the latest pipeline run",
+      "data": "# Hotel Booking DataOps run: `fanatic-spaniel`\n\n| Metric | Value |\n|---|---|\n| Raw rows | 119,390 |\n| Clean rows | 119,208 |\n| Duplicate rows (kept) | 31,994 |\n| Plots generated | 13 |\n| Pipeline duration | 5.5 s |\n| Top predictor of cancellation | `deposit_type_No Deposit` |\n\n## Missing values before imputation\n| column   |   missing_count |   missing_pct |\n|:---------|----------------:|--------------:|\n| company  |          112593 |         94.31 |\n| agent    |           16340 |         13.69 |\n| country  |             488 |          0.41 |\n| children |               4 |          0    |\n\n## Strongest categorical associations (Cramer's V)\n| feature              |   cramers_v |\n|:---------------------|------------:|\n| deposit_type         |      0.4815 |\n| market_segment       |      0.267  |\n| distribution_channel |      0.1772 |\n| hotel                |      0.137  |\n| customer_type        |      0.1366 |\n",
+      "metadata_": null,
+      "flow_run_id": "06b13d95-e9cc-7839-8000-ab9800a66999",
+      "task_run_id": "01a24590-825d-7fa2-af61-0c1c0a9d3486"
+    }
+  ]
+}

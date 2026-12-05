@@ -1,0 +1,24 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://api.prefect.cloud/api/accounts/cca35bce-ad73-4628-b603-97516e7f31de/workspaces/dacd8d24-ff88-4ec9-a7c8-b23f751c07da/flows/905daf20-74c2-42b1-a1e8-d2e857050ca1",
+    "body": null
+  },
+  "status_code": 200,
+  "response": {
+    "id": "905daf20-74c2-42b1-a1e8-d2e857050ca1",
+    "created": "2026-12-05T09:27:37.807057Z",
+    "updated": "2026-12-05T09:27:37.807064Z",
+    "name": "hotel-booking-dataops-flow",
+    "tags": [],
+    "labels": {},
+    "created_by": {
+      "id": "e2deaf20-4725-4686-a3bd-4d203086a8be",
+      "type": "USER",
+      "display_value": "omega607-sano"
+    },
+    "updated_by": null,
+    "archived": false,
+    "archived_at": null
+  }
+}

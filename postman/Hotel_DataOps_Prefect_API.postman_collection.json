@@ -1,0 +1,513 @@
+{
+  "info": {
+    "name": "Hotel DataOps - Prefect REST API",
+    "description": "Assignment 1, Sub-Objective 2: retrieve application details (deployment, flow, flow runs, task runs, logs, work pools, artifacts) from the Prefect REST API. Run requests 1-3 first: they store ids into the environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{api_key}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "1. Get deployment by name",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Response time < 3000 ms\", function () { pm.expect(pm.response.responseTime).to.be.below(3000); });",
+              "pm.test(\"Deployment has schedule\", function () { var j = pm.response.json(); pm.expect(j.schedules.length).to.be.above(0); pm.environment.set(\"deployment_id\", j.id); pm.environment.set(\"flow_id\", j.flow_id); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/deployments/name/{{flow_name}}/{{deployment_name}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "deployments",
+            "name",
+            "{{flow_name}}",
+            "{{deployment_name}}"
+          ]
+        },
+        "description": "Deployment details: id, schedule (120 s), tags, status, version."
+      }
+    },
+    {
+      "name": "2. Get flow details",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Response time < 3000 ms\", function () { pm.expect(pm.response.responseTime).to.be.below(3000); });",
+              "pm.test(\"Flow name matches\", function () { pm.expect(pm.response.json().name).to.eql(pm.environment.get(\"flow_name\")); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/flows/{{flow_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "flows",
+            "{{flow_id}}"
+          ]
+        },
+        "description": "Flow details: id, name, created timestamp."
+      }
+    },
+    {
+      "name": "3. List recent flow runs",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Response time < 3000 ms\", function () { pm.expect(pm.response.responseTime).to.be.below(3000); });",
+              "pm.test(\"Returns a list of runs\", function () { var j = pm.response.json(); pm.expect(j).to.be.an(\"array\"); if (j.length) { pm.environment.set(\"flow_run_id\", j[0].id); } });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/flow_runs/filter",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "flow_runs",
+            "filter"
+          ]
+        },
+        "description": "Flow runs: name, state, start time, total_run_time.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"deployments\": {\n    \"id\": {\n      \"any_\": [\n        \"{{deployment_id}}\"\n      ]\n    }\n  },\n  \"flow_runs\": {\n    \"state\": {\n      \"type\": {\n        \"not_any_\": [\n          \"SCHEDULED\",\n          \"PENDING\"\n        ]\n      }\n    }\n  },\n  \"sort\": \"START_TIME_DESC\",\n  \"limit\": 10\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "4. Get one flow run",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Response time < 3000 ms\", function () { pm.expect(pm.response.responseTime).to.be.below(3000); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/flow_runs/{{flow_run_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "flow_runs",
+            "{{flow_run_id}}"
+          ]
+        },
+        "description": "Single flow run with state details."
+      }
+    },
+    {
+      "name": "5. Task runs of a flow run",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Response time < 3000 ms\", function () { pm.expect(pm.response.responseTime).to.be.below(3000); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/task_runs/filter",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "task_runs",
+            "filter"
+          ]
+        },
+        "description": "Every task (ingest, preprocess, EDA, plots) with its state and duration.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"flow_runs\": {\n    \"id\": {\n      \"any_\": [\n        \"{{flow_run_id}}\"\n      ]\n    }\n  },\n  \"sort\": \"EXPECTED_START_TIME_ASC\",\n  \"limit\": 50\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "6. Count completed runs",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Response time < 3000 ms\", function () { pm.expect(pm.response.responseTime).to.be.below(3000); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/flow_runs/count",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "flow_runs",
+            "count"
+          ]
+        },
+        "description": "Reliability metric: number of successful runs.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"deployments\": {\n    \"id\": {\n      \"any_\": [\n        \"{{deployment_id}}\"\n      ]\n    }\n  },\n  \"flow_runs\": {\n    \"state\": {\n      \"type\": {\n        \"any_\": [\n          \"COMPLETED\"\n        ]\n      }\n    }\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "7. Logs of a flow run",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Response time < 3000 ms\", function () { pm.expect(pm.response.responseTime).to.be.below(3000); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/logs/filter",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "logs",
+            "filter"
+          ]
+        },
+        "description": "Pipeline log lines.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"logs\": {\n    \"flow_run_id\": {\n      \"any_\": [\n        \"{{flow_run_id}}\"\n      ]\n    }\n  },\n  \"sort\": \"TIMESTAMP_ASC\",\n  \"limit\": 50\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "8. List work pools",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Response time < 3000 ms\", function () { pm.expect(pm.response.responseTime).to.be.below(3000); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/work_pools/filter",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "work_pools",
+            "filter"
+          ]
+        },
+        "description": "",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "9. Latest artifacts",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Response time < 3000 ms\", function () { pm.expect(pm.response.responseTime).to.be.below(3000); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/artifacts/latest/filter",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "artifacts",
+            "latest",
+            "filter"
+          ]
+        },
+        "description": "Run summary (markdown) and feature-importance (table) artifacts.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"limit\": 10\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "10. NEGATIVE - unknown deployment (404)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 404\", function () { pm.response.to.have.status(404); });",
+              "pm.test(\"Response time < 3000 ms\", function () { pm.expect(pm.response.responseTime).to.be.below(3000); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/deployments/00000000-0000-0000-0000-000000000000",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "deployments",
+            "00000000-0000-0000-0000-000000000000"
+          ]
+        },
+        "description": ""
+      }
+    },
+    {
+      "name": "11. NEGATIVE - invalid request body (422)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 422\", function () { pm.response.to.have.status(422); });",
+              "pm.test(\"Response time < 3000 ms\", function () { pm.expect(pm.response.responseTime).to.be.below(3000); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/flow_runs/filter",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "flow_runs",
+            "filter"
+          ]
+        },
+        "description": "Validation error: limit must be an integer.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"limit\": \"ten\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "12. NEGATIVE - no API key (401, Prefect Cloud only)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 401\", function () { pm.response.to.have.status(401); });",
+              "pm.test(\"Response time < 3000 ms\", function () { pm.expect(pm.response.responseTime).to.be.below(3000); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/deployments/name/{{flow_name}}/{{deployment_name}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "deployments",
+            "name",
+            "{{flow_name}}",
+            "{{deployment_name}}"
+          ]
+        },
+        "description": "",
+        "auth": {
+          "type": "noauth"
+        }
+      }
+    }
+  ]
+}

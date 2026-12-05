@@ -1,0 +1,11 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://api.prefect.cloud/api/accounts/cca35bce-ad73-4628-b603-97516e7f31de/workspaces/dacd8d24-ff88-4ec9-a7c8-b23f751c07da/deployments/00000000-0000-0000-0000-000000000000",
+    "body": null
+  },
+  "status_code": 404,
+  "response": {
+    "detail": "Deployment not found"
+  }
+}

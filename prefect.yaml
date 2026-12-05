@@ -1,0 +1,23 @@
+# Alternative to deploy.py: a work-pool based deployment (as in the webinar demo).
+#   prefect work-pool create hotel-dataops-pool --type process
+#   prefect deploy --all
+#   prefect worker start --pool hotel-dataops-pool
+name: hotel-dataops
+prefect-version: 3.4.0
+
+pull:
+  - prefect.deployments.steps.set_working_directory:
+      directory: "{{ $PWD }}"
+
+deployments:
+  - name: hotel-dataops-pool-every-2-min
+    version: "1.0"
+    tags: ["dataops", "hotel-bookings", "assignment-1"]
+    description: Hotel booking cancellation DataOps pipeline (scheduled every 2 minutes)
+    entrypoint: flows/hotel_pipeline.py:hotel_booking_pipeline
+    parameters: {}
+    work_pool:
+      name: hotel-dataops-pool
+    schedules:
+      - interval: 120
+        active: true
