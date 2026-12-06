@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#455A64"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="1200" fill="#ffffff"/>
+  <g transform="translate(0,300)">
+  <text x="600" y="38" text-anchor="middle" font-size="24" font-weight="bold" fill="#1b2a33">Hotel Booking DataOps: Architecture</text>
+
+  <!-- data source -->
+  <rect x="30" y="120" width="140" height="70" rx="8" fill="#FFF3E0" stroke="#EF6C00" stroke-width="2"/>
+  <text x="100" y="148" text-anchor="middle" font-size="14" font-weight="bold" fill="#1b2a33">Kaggle dataset</text>
+  <text x="100" y="168" text-anchor="middle" font-size="12" fill="#37474F">hotel_bookings.csv</text>
+  <text x="100" y="183" text-anchor="middle" font-size="12" fill="#37474F">119,390 rows</text>
+  <line x1="170" y1="155" x2="198" y2="155" stroke="#455A64" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- scheduler -->
+  <rect x="30" y="215" width="140" height="80" rx="8" fill="#F3E5F5" stroke="#8E24AA" stroke-width="2"/>
+  <text x="100" y="240" text-anchor="middle" font-size="14" font-weight="bold" fill="#1b2a33">deploy.py</text>
+  <text x="100" y="260" text-anchor="middle" font-size="12" fill="#37474F">flow.serve(interval</text>
+  <text x="100" y="275" text-anchor="middle" font-size="12" fill="#37474F">= 2 minutes)  (1.5)</text>
+  <line x1="170" y1="255" x2="200" y2="255" stroke="#455A64" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- flow container -->
+  <rect x="200" y="62" width="970" height="208" rx="12" fill="#F5F9FF" stroke="#1565C0" stroke-width="2" stroke-dasharray="8 5"/>
+  <text x="215" y="88" font-size="14" font-weight="bold" fill="#0D47A1">Prefect flow: hotel-booking-dataops-flow  (runs on the local machine, new run every 2 min)</text>
+
+  <rect x="215" y="105" width="170" height="125" rx="8" fill="#E3F2FD" stroke="#1565C0" stroke-width="1.5"/>
+  <text x="300" y="130" text-anchor="middle" font-size="14" font-weight="bold" fill="#1b2a33">Ingest + validate</text>
+  <text x="300" y="155" text-anchor="middle" font-size="12" fill="#37474F">ingest_data (retries)</text>
+  <text x="300" y="172" text-anchor="middle" font-size="12" fill="#37474F">validate_data</text>
+  <text x="300" y="189" text-anchor="middle" font-size="12" fill="#37474F">quality gate</text>
+  <text x="300" y="215" text-anchor="middle" font-size="12" font-weight="bold" fill="#1565C0">1.2</text>
+
+  <rect x="405" y="105" width="170" height="125" rx="8" fill="#E3F2FD" stroke="#1565C0" stroke-width="1.5"/>
+  <text x="490" y="130" text-anchor="middle" font-size="14" font-weight="bold" fill="#1b2a33">Pre-process</text>
+  <text x="490" y="155" text-anchor="middle" font-size="12" fill="#37474F">summary stats, dtypes</text>
+  <text x="490" y="172" text-anchor="middle" font-size="12" fill="#37474F">missing values, impute</text>
+  <text x="490" y="189" text-anchor="middle" font-size="12" fill="#37474F">normalize (0 to 1)</text>
+  <text x="490" y="215" text-anchor="middle" font-size="12" font-weight="bold" fill="#1565C0">1.3</text>
+
+  <rect x="595" y="105" width="170" height="125" rx="8" fill="#E3F2FD" stroke="#1565C0" stroke-width="1.5"/>
+  <text x="680" y="130" text-anchor="middle" font-size="14" font-weight="bold" fill="#1b2a33">EDA</text>
+  <text x="680" y="155" text-anchor="middle" font-size="12" fill="#37474F">Pearson, chi-square</text>
+  <text x="680" y="172" text-anchor="middle" font-size="12" fill="#37474F">binning, encoding</text>
+  <text x="680" y="189" text-anchor="middle" font-size="12" fill="#37474F">feature importance</text>
+  <text x="680" y="215" text-anchor="middle" font-size="12" font-weight="bold" fill="#1565C0">1.4</text>
+
+  <rect x="785" y="105" width="170" height="125" rx="8" fill="#E3F2FD" stroke="#1565C0" stroke-width="1.5"/>
+  <text x="870" y="130" text-anchor="middle" font-size="14" font-weight="bold" fill="#1b2a33">Visualize</text>
+  <text x="870" y="155" text-anchor="middle" font-size="12" fill="#37474F">6 univariate charts</text>
+  <text x="870" y="172" text-anchor="middle" font-size="12" fill="#37474F">7 bivariate charts</text>
+  <text x="870" y="189" text-anchor="middle" font-size="12" fill="#37474F">heatmap, importance</text>
+  <text x="870" y="215" text-anchor="middle" font-size="12" font-weight="bold" fill="#1565C0">1.4</text>
+
+  <rect x="975" y="105" width="170" height="125" rx="8" fill="#E3F2FD" stroke="#1565C0" stroke-width="1.5"/>
+  <text x="1060" y="130" text-anchor="middle" font-size="14" font-weight="bold" fill="#1b2a33">Run report</text>
+  <text x="1060" y="155" text-anchor="middle" font-size="12" fill="#37474F">run summary artifact</text>
+  <text x="1060" y="172" text-anchor="middle" font-size="12" fill="#37474F">importance table</text>
+  <text x="1060" y="189" text-anchor="middle" font-size="12" fill="#37474F">duration, row counts</text>
+  <text x="1060" y="215" text-anchor="middle" font-size="12" font-weight="bold" fill="#1565C0">monitoring</text>
+
+  <line x1="385" y1="167" x2="404" y2="167" stroke="#455A64" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="575" y1="167" x2="594" y2="167" stroke="#455A64" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="765" y1="167" x2="784" y2="167" stroke="#455A64" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="955" y1="167" x2="974" y2="167" stroke="#455A64" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- local outputs -->
+  <rect x="215" y="335" width="230" height="95" rx="8" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2"/>
+  <text x="330" y="362" text-anchor="middle" font-size="14" font-weight="bold" fill="#1b2a33">Local files</text>
+  <text x="330" y="385" text-anchor="middle" font-size="12" fill="#37474F">outputs/plots (13 PNGs)</text>
+  <text x="330" y="402" text-anchor="middle" font-size="12" fill="#37474F">outputs/reports (CSVs)</text>
+  <text x="330" y="419" text-anchor="middle" font-size="12" fill="#37474F">logs/pipeline.log</text>
+  <line x1="330" y1="270" x2="330" y2="334" stroke="#455A64" stroke-width="2" marker-end="url(#a)"/>
+  <text x="340" y="308" font-size="12" fill="#455A64">writes files</text>
+
+  <!-- prefect cloud -->
+  <rect x="500" y="335" width="380" height="190" rx="12" fill="#FFFDE7" stroke="#F9A825" stroke-width="2"/>
+  <text x="690" y="365" text-anchor="middle" font-size="16" font-weight="bold" fill="#1b2a33">Prefect Cloud workspace</text>
+  <text x="525" y="397" font-size="13" fill="#37474F">• Deployment: every 2 minutes</text>
+  <text x="525" y="421" font-size="13" fill="#37474F">• Flow runs and task graph</text>
+  <text x="525" y="445" font-size="13" fill="#37474F">• Logs for every task</text>
+  <text x="525" y="469" font-size="13" fill="#37474F">• Artifacts (run summary)</text>
+  <text x="525" y="493" font-size="13" font-weight="bold" fill="#37474F">• Dashboard + built-in REST API</text>
+  <line x1="700" y1="270" x2="700" y2="334" stroke="#455A64" stroke-width="2" marker-end="url(#a)"/>
+  <text x="710" y="308" font-size="12" fill="#455A64">run state, logs, artifacts</text>
+
+  <!-- API access -->
+  <rect x="980" y="360" width="190" height="130" rx="8" fill="#FCE4EC" stroke="#C2185B" stroke-width="2"/>
+  <text x="1075" y="387" text-anchor="middle" font-size="14" font-weight="bold" fill="#1b2a33">Part 2: API access</text>
+  <text x="1075" y="412" text-anchor="middle" font-size="12" fill="#37474F">api/prefect_api_client.py</text>
+  <text x="1075" y="430" text-anchor="middle" font-size="12" fill="#37474F">Postman collection</text>
+  <text x="1075" y="452" text-anchor="middle" font-size="12" fill="#37474F">status codes:</text>
+  <text x="1075" y="469" text-anchor="middle" font-size="12" fill="#37474F">200 / 404 / 422 / 401</text>
+  <line x1="979" y1="425" x2="882" y2="425" stroke="#455A64" stroke-width="2" marker-end="url(#a)"/>
+  <text x="930" y="415" text-anchor="middle" font-size="12" fill="#455A64">HTTPS</text>
+  <text x="930" y="443" text-anchor="middle" font-size="12" fill="#455A64">+ API key</text>
+
+  <text x="600" y="570" text-anchor="middle" font-size="13" fill="#455A64">1.2 ingestion  |  1.3 pre-processing  |  1.4 EDA and charts  |  1.5 DataOps (2-minute schedule)  |  Part 2 API access</text>
+  </g>
+</svg>
