@@ -8,14 +8,19 @@
   "response": {
     "id": "40510b86-0616-43e1-b97d-d2cf6c72be06",
     "created": "2026-12-05T09:29:02.435276Z",
-    "updated": "2026-12-05T09:29:05.396092Z",
+    "updated": "2026-12-10T10:24:53.618132Z",
     "infra_overrides": {},
     "name": "hotel-dataops-every-2-min",
-    "version_id": "06b13d95-e6df-7f94-8000-dbd82f49e83a",
+    "version_id": "06b1a7df-278e-7d6b-8000-bce493c61119",
     "version": "1.0",
     "version_info": {
-      "type": "prefect:simple",
-      "version": "1.0"
+      "type": "vcs:git",
+      "version": "1.0",
+      "url": "https://github.com/MJohnSamuel/api-driven-assignment.git",
+      "branch": "main",
+      "message": "docs: add architecture diagram and per-member video demo script",
+      "commit_sha": "32d288066ce7f2f8a94bce1114cefedfc7f39041",
+      "repository": "MJohnSamuel/api-driven-assignment"
     },
     "branch": null,
     "root": null,
@@ -24,7 +29,7 @@
     "flow_id": "905daf20-74c2-42b1-a1e8-d2e857050ca1",
     "schedule": {
       "interval": 120.0,
-      "anchor_date": "2026-12-05T09:29:01.024384Z",
+      "anchor_date": "2026-12-10T10:24:50.386972Z",
       "timezone": "UTC"
     },
     "is_schedule_active": true,
@@ -33,19 +38,19 @@
     "pending_claim": null,
     "schedules": [
       {
-        "id": "393e3d1b-caac-40a6-9add-c6ebdb2558a0",
-        "created": "2026-12-05T09:29:02.487565Z",
-        "updated": "2026-12-05T09:35:10.061285Z",
+        "id": "eaca06da-923c-40b5-8fe2-a56cc9f8f0d9",
+        "created": "2026-12-10T10:24:50.415338Z",
+        "updated": "2026-12-10T10:27:40.484867Z",
         "deployment_id": "40510b86-0616-43e1-b97d-d2cf6c72be06",
         "schedule": {
           "interval": 120.0,
-          "anchor_date": "2026-12-05T09:29:01.024384Z",
+          "anchor_date": "2026-12-10T10:24:50.386972Z",
           "timezone": "UTC"
         },
         "active": true,
-        "last_scheduled_at": "2026-12-05T09:35:10.131331Z",
-        "soonest_scheduled_run": "2026-12-05T09:37:01.024384Z",
-        "latest_scheduled_run": "2026-12-05T11:37:01.024384Z",
+        "last_scheduled_at": "2026-12-10T10:27:40.530524Z",
+        "soonest_scheduled_run": "2026-12-10T10:28:50.386971Z",
+        "latest_scheduled_run": "2026-12-10T12:28:50.386971Z",
         "max_active_runs": null,
         "max_scheduled_runs": null,
         "catchup": false,
@@ -68,14 +73,14 @@
     },
     "work_queue_name": null,
     "work_queue_id": null,
-    "last_polled": "2026-12-05T09:37:49.601553Z",
+    "last_polled": "2026-12-10T10:29:46.919189Z",
     "parameter_openapi_schema": {
       "type": "object",
       "title": "Parameters",
       "properties": {}
     },
     "path": ".",
-    "pull_steps": [],
+    "pull_steps": null,
     "entrypoint": "flows/hotel_pipeline.py:hotel_booking_pipeline",
     "manifest_path": null,
     "storage_document_id": null,
